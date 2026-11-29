@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { Analytics as VercelAnalytics } from '@vercel/analytics/react';
 import { AppProvider } from './context/AppContext';
 import Layout from './components/Layout';
 import LandingPage from './pages/LandingPage';
@@ -37,6 +38,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <Toaster position="top-right" richColors />
+        <VercelAnalytics />
       </Router>
     </AppProvider>
   );
